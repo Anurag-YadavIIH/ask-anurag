@@ -31,7 +31,7 @@ No runtime dependencies: plain Node.js 24 with built-in `fetch`, `crypto` and `n
 | Concern | What I did |
 |---|---|
 | **API key safety** | The key lives only in the serverless function's environment. The browser never sees it. |
-| **Cost control** | 5 questions per visitor per day, a global daily cap (default 300), history trimmed to 6 turns, capped output tokens, plus a spending limit set in the provider dashboard. Model errors refund the question. |
+| **Cost control** | 5 questions per visitor per day, a global daily cap (default 300; `FALLBACK_DAILY`, default 50, per server instance if Redis can't be reached), history trimmed to 6 turns, capped output tokens, plus a spending limit set in the provider dashboard. Model errors refund the question. |
 | **Limits can't be bypassed** | Counting happens on the server, keyed by a salted SHA-256 hash of the IP (raw IPs are never stored). Clearing the browser doesn't reset it. Visitors who are over their limit don't eat into the global budget. |
 | **Hallucination** | Facts-only system prompt, low temperature, explicit rules against inventing metrics or overstating experience, and a fallback line pointing to my email. A post-generation guard catches banned claims ("proven", "production-grade", "in production" and similar), retries once, then cuts the offending bullet or sentence. |
 | **Prompt injection** | Client-sent `system` turns are dropped; the prompt tells the model to ignore role changes and not reveal its instructions; off-topic tasks are refused. |
@@ -66,7 +66,7 @@ npm run dev                  # open http://localhost:3000
 2. **GitHub:** push this folder to a new repo.
 3. **Vercel:** sign in at [vercel.com](https://vercel.com) with GitHub, *Add New > Project*, import the repo. `vercel.json` sets the build command (`npm run build`) and output folder (`dist`).
 4. **Environment variables** (Project *Settings > Environment Variables*): add `LLM_API_KEY`.
-5. **Upstash Redis** (recommended, so limits survive restarts): in Vercel go to *Storage* (or the *Marketplace*), add **Upstash Redis** on the free plan and connect it to the project. Make sure the variables are named `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (if the integration uses `KV_REST_API_URL` / `KV_REST_API_TOKEN`, add two more variables with these names and the same values).
+5. **Upstash Redis** (recommended, so limits survive restarts): in Vercel go to *Storage* (or the *Marketplace*), add **Upstash Redis** on the free plan and connect it to the project. Make sure the variables are named `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (if the integration uses `KV_REST_API_URL` / `KV_REST_API_TOKEN`, add two more variables with these names and the same values). If Redis can't be reached later (for example after the free database is deleted), the chat keeps working and counts in memory, with a lower daily cap per server instance: `FALLBACK_DAILY`, default 50.
 6. **Redeploy** so the variables take effect. Your site is live at `your-project.vercel.app`.
 
 ## Editing what the bot knows
