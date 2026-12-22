@@ -1,4 +1,4 @@
-import type { Copy, Metric } from "../../content/types.ts";
+import type { Copy, FeaturedProject, Metric } from "../../content/types.ts";
 import { html, raw, type Html } from "../lib/html.ts";
 
 export type Mode = "production" | "preview" | "development";
@@ -37,6 +37,13 @@ export const icon = {
 /** External link that says it opens in a new tab. */
 export function extLink(label: string, href: string, cls = ""): Html {
   return html`<a href="${href}" target="_blank" rel="noopener"${cls ? raw(` class="${cls}"`) : ""}>${label}${icon.external}<span class="sr-only"> (opens in a new tab)</span></a>`;
+}
+
+/** A project's screenshot, if it has one. Lazy-loaded, with its size set so the layout doesn't jump. */
+export function projectImage(p: FeaturedProject, cls: string): Html {
+  if (!p.image) return html``;
+  const { src, alt, width, height } = p.image;
+  return html`<img class="${cls}" src="${src}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async">`;
 }
 
 /** The metrics that should render: production drops anything without a real value. */

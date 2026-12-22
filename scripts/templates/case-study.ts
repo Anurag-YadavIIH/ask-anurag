@@ -1,6 +1,6 @@
 import type { FeaturedProject, Site } from "../../content/types.ts";
 import { html, type Html } from "../lib/html.ts";
-import { copyBlock, extLink, metricGrid, type Ctx } from "./parts.ts";
+import { copyBlock, extLink, metricGrid, projectImage, type Ctx } from "./parts.ts";
 
 function part(id: string, title: string, body: Html | null): Html | null {
   if (!body) return null;
@@ -21,6 +21,7 @@ export function caseStudyMain(site: Site, p: FeaturedProject, ctx: Ctx): Html {
     <h1>${p.title}</h1>
     <p class="summary">${p.summary}</p>
     <ul class="chips" aria-label="Tech">${p.tech.map((t) => html`<li>${t}</li>`)}</ul>
+    ${projectImage(p, "cs-shot")}
   </header>
   <div class="cs-body">
     ${part("problem", "Problem", copyBlock(cs.problem, ctx))}

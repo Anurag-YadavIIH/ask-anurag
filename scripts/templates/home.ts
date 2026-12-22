@@ -1,6 +1,6 @@
 import type { FeaturedProject, Site } from "../../content/types.ts";
 import { html, raw, type Html } from "../lib/html.ts";
-import { extLink, icon, metricGrid, metricInline, metricValue, visibleMetrics, type Ctx } from "./parts.ts";
+import { extLink, icon, metricGrid, metricInline, metricValue, projectImage, visibleMetrics, type Ctx } from "./parts.ts";
 
 function hero(site: Site): Html {
   const { hero: h, availability: a, person } = site;
@@ -84,10 +84,13 @@ function work(site: Site, ctx: Ctx): Html {
     <div class="pair">
       ${rest.map((p) => {
         const m = visibleMetrics(p.metrics, ctx)[0];
-        return html`<article class="card">
-        ${projectHead(p)}
+        const body = html`${projectHead(p)}
         ${m ? html`<p class="headline-metric">${metricValue(m)}<span class="metric-label">${m.label}</span></p>` : ""}
-        ${projectLinks(p)}
+        ${projectLinks(p)}`;
+        if (!p.image) return html`<article class="card">${body}</article>`;
+        return html`<article class="card has-image">
+        <div class="card-text">${body}</div>
+        ${projectImage(p, "card-shot")}
       </article>`;
       })}
     </div>

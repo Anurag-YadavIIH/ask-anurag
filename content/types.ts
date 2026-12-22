@@ -39,6 +39,8 @@ export type FeaturedProject = {
   tech: string[];
   repo: Link;
   extraLinks: Link[];
+  /** Optional screenshot shown on the card and the case study. src is a path inside public/. */
+  image?: { src: string; alt: string; width: number; height: number };
   metrics: Metric[];
   caseStudy: CaseStudy;
 };
