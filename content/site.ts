@@ -214,8 +214,8 @@ export const site: Site = {
         metrics: [],
         caseStudy: {
           problem: [
-            "High blood pressure can damage the small vessels at the back of the eye, which is called hypertensive retinopathy. A 2024 study combined vessel measurements with an image model to look for signs like these, but its data is private.",
-            "I rebuilt the approach on public data to see how well it holds up with stricter testing.",
+            "High blood pressure can damage the small vessels at the back of the eye, which is called hypertensive retinopathy. A 2024 study combined vessel measurements with an image model to estimate cardiovascular risk from retinal photos, but its data is private.",
+            "I rebuilt the approach on public data, where the available label is hypertensive retinopathy, to see how well it holds up with stricter testing.",
           ],
           data: [
             "Training and testing use ODIR-5K, a public dataset: 6,304 retinal photos from 3,330 patients after a quality check. Only 103 patients have the condition, and 15 of them are in the test set.",
