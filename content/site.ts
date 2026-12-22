@@ -77,7 +77,7 @@ export const site: Site = {
   ],
 
   work: {
-    heading: "Three projects, one habit: trust the data before the model.",
+    heading: "Four projects, one habit: trust the data before the model.",
     intro: "",
     featured: [
       {
@@ -195,6 +195,59 @@ export const site: Site = {
           next: null,
         },
       },
+      {
+        slug: "retinavasc",
+        name: "RetinaVasc",
+        tag: "Research project",
+        title: "RetinaVasc: hypertensive retinopathy detection from retinal photos",
+        summary:
+          "Can a photo of the eye show signs of high blood pressure damage? I rebuilt a published method on public data, tested it on images from a different eye centre, and put the model in a demo that runs in your browser. Research project, not a diagnostic tool.",
+        tech: ["PyTorch", "Medical imaging", "Explainable AI", "ONNX"],
+        repo: { label: "Code on GitHub", href: `${GH}/retinal-cardiovascular-risk` },
+        extraLinks: [{ label: "Live demo", href: "https://huggingface.co/spaces/anurag325/retinavasc-demo" }],
+        image: {
+          src: "/img/retinavasc-demo.webp",
+          alt: "The RetinaVasc browser demo: a retinal photo with severe hypertensive retinopathy scored at 12.2%, about 3.9 times the training average, with a Grad-CAM heat map of where the score came from.",
+          width: 1000,
+          height: 946,
+        },
+        metrics: [],
+        caseStudy: {
+          problem: [
+            "High blood pressure can damage the small vessels at the back of the eye, which is called hypertensive retinopathy. A 2024 study combined vessel measurements with an image model to look for signs like these, but its data is private.",
+            "I rebuilt the approach on public data to see how well it holds up with stricter testing.",
+          ],
+          data: [
+            "Training and testing use ODIR-5K, a public dataset: 6,304 retinal photos from 3,330 patients after a quality check. Only 103 patients have the condition, and 15 of them are in the test set.",
+            "The label is a diagnosis made from the photo, not a blood pressure reading. The model detects visible damage. It does not predict blood pressure.",
+            "A separate check uses 1,000 photos from JSIEC, an eye centre in China whose images were never used for training.",
+          ],
+          approach: [
+            "Split the data by patient, so both eyes of one person never end up on both sides of the split.",
+            "Compared an EfficientNet-B0 image model with an age and sex baseline, with vessel measurements, and with a fusion of all of them, on the same test patients.",
+            "Trained the image and fusion models three times each, because one run can be lucky.",
+            "Tested the explanations instead of only showing heat maps: hiding the blood vessels changed the scores, while hiding the same number of pixels elsewhere did not.",
+            "Exported the model to ONNX so the demo runs in the visitor's browser and photos are never uploaded.",
+          ],
+          results: {
+            intro: [
+              "AUROC measures how well a model ranks photos with the condition above those without it: 0.5 is a coin flip and 1.0 is perfect. The three image runs scored 0.843, 0.757 and 0.737, and averaging their predictions gave 0.835 (95% confidence interval 0.742 to 0.923).",
+              "Adding vessel measurements scored slightly higher in all three runs, but not by a clear margin.",
+              "On the JSIEC photos, one trained model separated severe cases from normal eyes almost perfectly, but was much weaker against diseases that look similar. It is better at spotting an abnormal eye than at naming this condition.",
+            ],
+            metrics: [
+              { label: "AUROC, predictions of three image runs averaged", value: "0.835", placeholder: "[0.00]" },
+              { label: "AUROC, age and sex only", value: "0.509", placeholder: "[0.00]" },
+              { label: "AUROC on JSIEC, severe cases vs normal eyes", value: "0.993", placeholder: "[0.00]" },
+              { label: "AUROC on JSIEC, severe cases vs similar-looking diseases", value: "0.689", placeholder: "[0.00]" },
+            ],
+          },
+          next: [
+            "Test it on a dataset where patients have a recorded diagnosis of high blood pressure, which is the question the photo-based label cannot answer.",
+            "Find more positive cases before trying bigger models. With 15 positive patients in the test set, small differences between models are mostly noise.",
+          ],
+        },
+      },
     ],
   },
 
@@ -252,7 +305,7 @@ export const site: Site = {
       {
         when: "2026, now",
         title: "Building medical imaging AI",
-        body: "OcuVal for OCT fluid segmentation as a registered RETOUCH challenge team, and RetinaPrep for fundus dataset auditing.",
+        body: "OcuVal for OCT fluid segmentation as a registered RETOUCH challenge team, RetinaPrep for fundus dataset auditing, and RetinaVasc for hypertensive retinopathy in retinal photos.",
         now: true,
       },
       {
@@ -302,12 +355,13 @@ export const site: Site = {
     copiedLabel: "Copied",
   },
 
-  footer: { note: "OCT image and demos are synthetic and generated in your browser. No patient data." },
+  footer: { note: "OCT image and demos are synthetic and generated in your browser. The RetinaVasc screenshot shows a photo from the public JSIEC research dataset." },
 
   searchDocs: [
-    { t: "Medical imaging experience", x: "Yes. My main focus is AI for retinal imaging. OcuVal segments retinal fluid in OCT scans and tests the model on data from three scanner vendors, RetinaPrep audits fundus image datasets for leakage, and I built a diabetic retinopathy classifier with ResNet18." },
+    { t: "Medical imaging experience", x: "Yes. My main focus is AI for retinal imaging. OcuVal segments retinal fluid in OCT scans and tests the model on data from three scanner vendors, RetinaPrep audits fundus image datasets for leakage, RetinaVasc looks for hypertensive retinopathy in retinal photos, and I built a diabetic retinopathy classifier with ResNet18." },
     { t: "OcuVal", x: "OcuVal is my current project: DICOM-native segmentation of intraretinal fluid, subretinal fluid and pigment epithelial detachment in OCT scans, trained on the RETOUCH challenge dataset with cross-vendor validation across Cirrus, Spectralis and Topcon, and IEC 62304 style documentation." },
     { t: "RetinaPrep and data leakage", x: "RetinaPrep curates retinal fundus datasets and audits them for data leakage, such as the same patient or duplicate images appearing in both train and test sets. It publishes audit reports on GitHub Pages." },
+    { t: "RetinaVasc", x: "RetinaVasc looks for hypertensive retinopathy, the eye damage linked to high blood pressure, in retinal fundus photos. I rebuilt a published method on the public ODIR-5K dataset with PyTorch, tested it on images from a different eye centre, checked the Grad-CAM explanations, and made a demo that runs in the browser with ONNX. It is a research project, not a diagnostic tool, and it does not predict blood pressure." },
     { t: "ConsultRAG", x: "ConsultRAG is a security-first RAG assistant for consulting teams. It redacts PII and PHI before indexing, isolates each client engagement with role-based access, uses hybrid dense plus BM25 retrieval fused with RRF and an optional cross-encoder reranker, and gives cited answers. Built with FastAPI, pgvector, Ollama, Next.js and Docker, evaluated with hit@k, recall@k and MRR." },
     { t: "GenAI and LLM agents", x: "I build LLM applications and agents: a medical research agent with LangChain, Pinecone and OpenAI, a multi-agent job copilot with LangGraph, an AI resume tailoring app, and Draftly, a Gmail reply agent in Java." },
     { t: "Education", x: `${education.masters.degree} from ${education.masters.school} with CGPA ${education.masters.cgpa}, admitted through GATE 2023 Environmental Science with a score of 450. ${education.bachelors.degree} from ${education.bachelors.school}, ${education.bachelors.years}.` },
